@@ -1,0 +1,2 @@
+# Python requirements for Todo Task Manager
+# Using standard library only as per constitution simplicity-first principle

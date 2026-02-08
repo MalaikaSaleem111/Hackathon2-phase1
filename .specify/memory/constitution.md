@@ -1,55 +1,39 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: N/A → 1.0.0 (initial project constitution)
+- Added sections: All principles specific to Todo In-Memory Console Application
+- Templates requiring updates: N/A (this is the initial constitution)
+- Follow-up TODOs: None
+-->
+# Todo In-Memory Console Application Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Spec-Driven Development (Mandatory)
+All functionality must originate from written specifications. No feature may be implemented without a corresponding spec. If behavior is incorrect or incomplete, the spec must be refined, not the code.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### No Manual Code Writing
+Claude Code is the only allowed mechanism for generating application code. Human involvement is limited to writing and refining the Constitution and specifications.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Simplicity First
+The system must remain intentionally simple. Over-engineering is strictly prohibited. No abstractions beyond what is required for clarity and correctness are allowed.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Console Application Only
+The application must be a command-line (console) application. No graphical UI, web interface, API server, or background service is allowed.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### In-Memory Storage Only
+All tasks must be stored in memory only. No database, file storage, caching system, or external storage is allowed. All data is lost when the application exits.
 
-### [PRINCIPLE_6_NAME]
+### Python 3.13+ with uv Package Manager
+Python 3.13 or newer must be used. The uv package manager is mandatory for Python environment management, dependency installation, and virtual environment handling. The use of pip, pipenv, poetry, conda, or any other package manager is strictly prohibited.
 
+## Feature Scope Constraints
+Only Basic Level Todo features are permitted: Add Task, View Task List, Update Task, Delete Task, Mark Task as Complete/Incomplete. No additional features are allowed.
 
-[PRINCIPLE__DESCRIPTION]
-
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Code Quality and User Interaction Rules
+Core business logic must be separated from CLI input/output handling. Code must prioritize clarity over cleverness. Functions, variables, and modules must have meaningful and self-explanatory names. The application must handle invalid user input gracefully. Each task must have a unique identifier, and users must interact with tasks using these identifiers. Output must be human-readable, beginner-friendly, and consistent.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+Constitution supersedes all other practices. All implementation must follow Spec-Driven Development. Amendments require documentation and approval.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-01-08 | **Last Amended**: 2026-01-08
